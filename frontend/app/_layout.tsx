@@ -1,6 +1,7 @@
 import '../global.css';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import AdminFloatingButton from '../components/AdminFloatingButton';
 
 export default function RootLayout() {
   return (
@@ -23,6 +24,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="admin" />
       </Stack>
+      <AdminFloatingButton />
     </>
   );
 }
