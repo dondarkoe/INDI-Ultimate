@@ -105,13 +105,13 @@ export default function AssessmentScreen() {
           {/* Scale Legend - Fixed at top */}
           <GlassCard className="mb-m">
             <View className="flex-row justify-between items-center px-xs">
-              <Text className="text-error text-caption flex-1 text-center">Strongly{'\n'}Disagree</Text>
-              <Text className="text-white/50 text-caption flex-1 text-center">Disagree</Text>
-              <Text className="text-white/50 text-caption flex-1 text-center">Slightly{'\n'}Disagree</Text>
-              <Text className="text-white/50 text-caption flex-1 text-center">Neutral</Text>
-              <Text className="text-white/50 text-caption flex-1 text-center">Slightly{'\n'}Agree</Text>
-              <Text className="text-white/50 text-caption flex-1 text-center">Agree</Text>
-              <Text className="text-success text-caption flex-1 text-center">Strongly{'\n'}Agree</Text>
+              <Text className="text-error text-caption flex-1 text-center font-mono">Strongly{'\n'}Disagree</Text>
+              <Text className="text-white/50 text-caption flex-1 text-center font-mono">Disagree</Text>
+              <Text className="text-white/50 text-caption flex-1 text-center font-mono">Slightly{'\n'}Disagree</Text>
+              <Text className="text-white/50 text-caption flex-1 text-center font-mono">Neutral</Text>
+              <Text className="text-white/50 text-caption flex-1 text-center font-mono">Slightly{'\n'}Agree</Text>
+              <Text className="text-white/50 text-caption flex-1 text-center font-mono">Agree</Text>
+              <Text className="text-success text-caption flex-1 text-center font-mono">Strongly{'\n'}Agree</Text>
             </View>
             <View className="flex-row justify-between items-center mt-s px-xs">
               {[1, 2, 3, 4, 5, 6, 7].map((num) => (
@@ -124,7 +124,7 @@ export default function AssessmentScreen() {
                       borderColor: 'rgba(255,255,255,0.3)'
                     }}
                   >
-                    <Text className="text-white/70 text-caption font-semibold">{num}</Text>
+                    <Text className="text-white/70 text-caption font-semibold font-mono">{num}</Text>
                   </View>
                 </View>
               ))}
