@@ -1,0 +1,238 @@
+# INDI App - Cursor/AI Assistant Rules
+
+## Project Context
+This is a React Native mobile app built with Expo + NativeWind v4 for brand archetype assessment.
+
+## Tech Stack Requirements
+- **Frontend**: Expo SDK 54, React Native 0.81.4, TypeScript
+- **Routing**: Expo Router (file-based, NO react-router-dom)
+- **Styling**: NativeWind v4 (Tailwind for React Native, NO regular Tailwind)
+- **State**: Zustand with AsyncStorage persistence
+- **Backend**: FastAPI (Python), MongoDB
+
+## Critical Rules
+
+### 1. React Native Components ONLY
+```tsx
+// ✅ CORRECT
+import { View, Text, TouchableOpacity } from 'react-native';
+
+// ❌ WRONG - Never use HTML
+import { div, span, button } from 'react';
+```
+
+### 2. NativeWind Styling
+```tsx
+// ✅ CORRECT - NativeWind classes
+<View className="flex-1 bg-background px-m py-l">
+
+// ✅ CORRECT - Inline styles for complex cases
+<View style={{ borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)' }}>
+
+// ❌ WRONG - No CSS files, no CSS modules
+import './styles.css';
+```
+
+### 3. Navigation (Expo Router)
+```tsx
+// ✅ CORRECT
+import { useRouter } from 'expo-router';
+const router = useRouter();
+router.push('/onboarding');
+
+// ❌ WRONG
+import { useNavigate } from 'react-router-dom';
+```
+
+### 4. File Naming
+- Screens: `lowercase-with-dashes.tsx` (e.g., `assessment-prep.tsx`)
+- Components: `PascalCase.tsx` (e.g., `GlassCard.tsx`)
+- Utils: `camelCase.ts` (e.g., `assessmentScoring.ts`)
+
+### 5. Glassmorphism Pattern (Required)
+```tsx
+import { BlurView } from 'expo-blur';
+import { LinearGradient } from 'expo-linear-gradient';
+
+<BlurView intensity={20} tint="dark">
+  <LinearGradient colors={['rgba(255,255,255,0.15)', 'rgba(255,255,255,0.05)', 'rgba(255,255,255,0.15)']}>
+    <View style={{
+      borderWidth: 1,
+      borderColor: 'rgba(255,255,255,0.18)',
+      backgroundColor: 'rgba(255, 255, 255, 0.05)'
+    }}>
+      {children}
+    </View>
+  </LinearGradient>
+</BlurView>
+```
+
+### 6. State Management
+```tsx
+// ✅ Use Zustand store
+import { useAppStore } from '../store/useAppStore';
+const { user, setUser } = useAppStore();
+
+// ❌ Don't create new context providers
+```
+
+## Common Patterns
+
+### Screen Template
+```tsx
+import React from 'react';
+import { View, Text, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import GlassmorphismBackground from '../components/GlassmorphismBackground';
+import GlassCard from '../components/GlassCard';
+import Button from '../components/Button';
+import { useAppStore } from '../store/useAppStore';
+
+export default function ScreenName() {
+  const router = useRouter();
+  const { user } = useAppStore();
+
+  return (
+    <GlassmorphismBackground>
+      <SafeAreaView className="flex-1">
+        <ScrollView className="flex-1 px-m">
+          <GlassCard>
+            <Text className="text-white text-h2">Title</Text>
+          </GlassCard>
+          
+          <Button onPress={() => router.push('/next-screen')}>
+            Continue
+          </Button>
+        </ScrollView>
+      </SafeAreaView>
+    </GlassmorphismBackground>
+  );
+}
+```
+
+### Button Usage
+```tsx
+// Primary (glassmorphic)
+<Button onPress={handleSubmit}>Submit</Button>
+
+// Secondary (transparent glass)
+<Button variant="secondary" onPress={handleCancel}>Cancel</Button>
+
+// Ghost (text only)
+<Button variant="ghost" onPress={handleSkip}>Skip</Button>
+```
+
+## Design System
+
+### Colors (use className)
+```tsx
+text-white      // #ffffff
+text-black      // #000000
+text-primary    // #8B5CF6 (purple)
+text-success    // #10B981 (green)
+text-error      // #EF4444 (red)
+text-warning    // #F59E0B (orange)
+bg-background   // #0a0a0a (dark)
+```
+
+### Spacing (use className)
+```tsx
+p-xxs   // 4px
+p-xs    // 8px
+p-s     // 12px
+p-m     // 16px
+p-l     // 24px
+p-xl    // 32px
+p-xxl   // 48px
+```
+
+### Typography (use className)
+```tsx
+text-caption      // 12px
+text-body-small   // 14px
+text-body         // 16px
+text-body-large   // 18px
+text-h4           // 20px
+text-h3           // 24px
+text-h2           // 32px
+text-h1           // 40px
+```
+
+## What NOT to Do
+
+❌ **Never** use HTML elements (`<div>`, `<span>`, `<button>`, etc.)  
+❌ **Never** use `react-router-dom`  
+❌ **Never** use regular Tailwind (web version)  
+❌ **Never** import CSS files  
+❌ **Never** use `onClick` (use `onPress`)  
+❌ **Never** use `localStorage` (use AsyncStorage)  
+❌ **Never** modify `metro.config.js` without understanding  
+❌ **Never** remove `unstable_enablePackageExports: false` from metro.config  
+
+## When Making Changes
+
+1. **Always** check if component already exists before creating new one
+2. **Always** use existing design system (GlassCard, Button, etc.)
+3. **Always** follow glassmorphism pattern for new UI
+4. **Always** use NativeWind classes first, inline styles for complex
+5. **Always** test on both iOS and Android (via Expo Go)
+6. **Always** clear cache if styles don't apply: `rm -rf .metro-cache && npx expo start --clear`
+
+## File Locations
+
+- **Screens**: `/app/*.tsx`
+- **Components**: `/components/*.tsx`
+- **Types**: `/types/index.ts`
+- **Data**: `/data/*.ts`
+- **Store**: `/store/useAppStore.ts`
+- **Utils**: `/utils/*.ts`
+- **Assets**: `/assets/images/`
+
+## Common Commands
+
+```bash
+# Start dev server
+cd frontend && npx expo start --clear
+
+# Start backend
+cd backend && python server.py
+
+# Clear all caches
+cd frontend && rm -rf .expo .metro-cache node_modules/.cache
+
+# Restart services
+sudo supervisorctl restart expo backend
+```
+
+## Architecture Decisions
+
+**Why NativeWind?** 
+- Same codebase for web & mobile
+- Tailwind utility classes
+- No StyleSheet.create() boilerplate
+
+**Why Expo Router?**
+- File-based routing (like Next.js)
+- Type-safe navigation
+- Automatic code splitting
+
+**Why Zustand?**
+- Minimal boilerplate vs Redux
+- Built-in persistence
+- No context providers
+
+**Why Glassmorphism?**
+- Premium Co-Star-inspired aesthetic
+- Dark theme requirement
+- Mobile-first design
+
+## Testing Checklist
+
+Before claiming "done":
+- ☐ Tested on web browser
+- ☐ Tested navigation flow
+- ☐ Verified NativeWind styles apply
+- ☐ Checked backend API works
+- ☐ Cleared cache and retested
+- ☐ Used admin panel to test all screens

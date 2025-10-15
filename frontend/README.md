@@ -1,50 +1,70 @@
-# Welcome to your Expo app 👋
+# INDI Frontend
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native mobile app built with Expo + NativeWind v4.
 
-## Get started
+## Tech Stack
 
-1. Install dependencies
+- Expo SDK 54
+- React Native 0.81.4
+- TypeScript
+- Expo Router (file-based routing)
+- NativeWind v4 (Tailwind CSS for React Native)
+- Zustand (state management)
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Quick Start
 
 ```bash
-npm run reset-project
+# Install dependencies
+yarn install
+
+# Start development server
+npx expo start --clear
+
+# Or with supervisor
+sudo supervisorctl start expo
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Project Structure
 
-## Learn more
+```
+frontend/
+├── app/                   # Screens (Expo Router)
+├── components/            # Reusable components
+├── data/                  # Static data (archetypes, questions)
+├── store/                 # Zustand state management
+├── types/                 # TypeScript types
+├── utils/                 # Helper functions
+├── assets/                # Images, fonts
+├── global.css             # Tailwind imports
+├── tailwind.config.js     # NativeWind config
+├── metro.config.js        # Metro bundler config
+└── babel.config.js        # Babel config
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Key Files
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- **app/_layout.tsx**: Root layout with global styles
+- **components/GlassCard.tsx**: Glassmorphic card component
+- **store/useAppStore.ts**: Global state with persistence
+- **data/archetypes.ts**: 12 archetype definitions
+- **data/questions.ts**: 72 assessment questions
 
-## Join the community
+## Development
 
-Join our community of developers creating universal apps.
+See [DEVELOPMENT.md](../DEVELOPMENT.md) for detailed development guide.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Styling
+
+Uses NativeWind v4 (Tailwind CSS for React Native).
+
+```tsx
+// Use Tailwind classes
+<View className="flex-1 bg-background px-m py-l">
+  <Text className="text-white text-h2">Title</Text>
+</View>
+
+// Use inline styles for complex cases
+<View style={{ borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)' }} />
+```
+
+See [tailwind.config.js](./tailwind.config.js) for custom design tokens.
