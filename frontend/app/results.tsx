@@ -36,11 +36,7 @@ export default function ResultsScreen() {
         <SafeAreaView>
           {/* Hero Section */}
           <View className="items-center py-xxl px-m" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
-            <Image
-              source={require(`../assets/images/${primaryArchetype.symbol}`)}
-              style={{ width: 100, height: 100, tintColor: accentColor }}
-              resizeMode="contain"
-            />
+            <ArchetypeIcon archetype={assessmentResult.primaryArchetype} size={100} color={accentColor} />
             <Text className="text-white text-h1 mt-l text-center" style={{ fontFamily: 'System', fontWeight: '300' }}>
               {primaryArchetype.name}
             </Text>
