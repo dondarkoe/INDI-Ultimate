@@ -38,6 +38,9 @@ export default function AdminPanel() {
   const router = useRouter();
   const { user, assessmentResult, loadMockData, clearAll } = useAppStore();
 
+  // Debug: Log to console to verify component is loading
+  console.log('AdminPanel loaded - loadMockData exists:', !!loadMockData);
+
   const groupedRoutes = ROUTES.reduce((acc, route) => {
     if (!acc[route.category]) {
       acc[route.category] = [];
