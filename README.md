@@ -2,6 +2,24 @@
 
 > A premium mobile brand archetype assessment application for content creators, built with Expo + React Native + NativeWind v4
 
+---
+
+## 🤖 For AI Assistants / Developers
+
+**→ [READ THIS FIRST: AI Assistant Comprehensive Guide](./AI_ASSISTANT_GUIDE.md)**
+
+If you're an AI assistant or CLI tool (Cursor, Copilot, etc.) working on this codebase, the **AI_ASSISTANT_GUIDE.md** contains:
+- Detailed architecture breakdown with responsibilities
+- Code-level explanations of key files
+- Common tasks & how-to guides  
+- State management & navigation flows
+- Troubleshooting & debugging strategies
+- Extension points for new features
+
+**For quick human onboarding**, continue reading below.
+
+---
+
 ## 🎯 Overview
 
 INDI is a mobile-first brand archetype assessment app inspired by Co-Star's aesthetic. It helps content creators discover their primary and secondary brand archetypes based on Carl Jung's 12 archetypes through a comprehensive 72-question Likert-scale assessment.
