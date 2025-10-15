@@ -21,6 +21,7 @@ export default function RootLayout() {
         <Stack.Screen name="processing" />
         <Stack.Screen name="results" />
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="admin" />
       </Stack>
     </>
   );
