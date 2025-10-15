@@ -20,7 +20,7 @@ export default function DashboardScreen() {
           <Text className="text-white text-h2 text-center">
             Complete your assessment to see your dashboard
           </Text>
-        </View>
+        </SafeAreaView>
       </GlassmorphismBackground>
     );
   }
