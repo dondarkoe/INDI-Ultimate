@@ -135,7 +135,7 @@ export default function AssessmentScreen() {
           <View className="gap-l mb-l">
             {currentQuestions.map((question, index) => (
               <GlassCard key={question.id} intensity="medium">
-                <Text className="text-white text-body leading-relaxed mb-m">
+                <Text className="text-white text-body leading-relaxed mb-m font-serif">
                   {startIndex + index + 1}. {question.text}
                 </Text>
                 
@@ -174,7 +174,7 @@ export default function AssessmentScreen() {
           {/* Warning if not all answered */}
           {!allCurrentQuestionsAnswered && (
             <GlassCard intensity="medium" className="mb-l" style={{ borderColor: '#F59E0B', borderWidth: 1 }}>
-              <Text className="text-warning text-body-small text-center">
+              <Text className="text-warning text-body-small text-center font-mono">
                 Please answer all {QUESTIONS_PER_PAGE} questions before continuing
               </Text>
             </GlassCard>
