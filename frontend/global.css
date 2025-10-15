@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Set default font families */
+@layer base {
+  /* Primary text: Serif (elegant, readable) */
+  body, text {
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+}
+
 /* Premium grain texture overlay */
 @layer utilities {
   .grain-texture {
