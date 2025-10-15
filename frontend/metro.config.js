@@ -7,6 +7,10 @@ const { FileStore } = require('metro-cache');
 // Get default Expo config first - this includes expo-router settings
 const config = getDefaultConfig(__dirname);
 
+// Fix for "Cannot use import.meta outside a module" error
+// Disable package.json:exports resolution to avoid ESM issues
+config.resolver.unstable_enablePackageExports = false;
+
 // Use a stable on-disk store (shared across web/android)
 const root = process.env.METRO_CACHE_ROOT || path.join(__dirname, '.metro-cache');
 config.cacheStores = [
