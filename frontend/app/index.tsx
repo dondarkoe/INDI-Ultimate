@@ -22,27 +22,27 @@ export default function HeroScreen() {
   };
 
   return (
-    <View className="flex-1 bg-white items-center justify-center px-m">
-      <SafeAreaView className="flex-1 items-center justify-center">
+    <View style={{ flex: 1, backgroundColor: '#ffffff', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 }}>
+      <SafeAreaView style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
         <Image 
           source={require('../assets/images/INDI logo.png')} 
           style={{ width: 120, height: 120 }}
           resizeMode="contain"
         />
-        <Text className="text-h1 text-black text-center mt-l" style={{ fontFamily: 'System', fontWeight: '300', letterSpacing: 8 }}>
+        <Text style={{ fontSize: 40, color: '#000000', textAlign: 'center', marginTop: 24, fontFamily: 'System', fontWeight: '300', letterSpacing: 8 }}>
           INDI
         </Text>
-        <Text className="text-body-small text-gray-600 text-center mt-xs" style={{ fontFamily: 'Courier', letterSpacing: 2 }}>
+        <Text style={{ fontSize: 14, color: '#6B7280', textAlign: 'center', marginTop: 8, fontFamily: 'Courier', letterSpacing: 2 }}>
           Discover Your Brand Archetype
         </Text>
         
-        <View className="mt-xxl w-full px-xl">
+        <View style={{ marginTop: 48, width: '100%', paddingHorizontal: 32 }}>
           <Button onPress={handleGetStarted}>
             Get Started
           </Button>
         </View>
 
-        <Text className="text-caption text-gray-400 text-center mt-xl">
+        <Text style={{ fontSize: 12, color: '#9CA3AF', textAlign: 'center', marginTop: 48 }}>
           A premium assessment experience
         </Text>
       </SafeAreaView>
