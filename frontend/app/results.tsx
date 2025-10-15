@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, ScrollView, Image } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,6 +7,7 @@ import ConfettiCannon from 'react-native-confetti-cannon';
 import GlassmorphismBackground from '../components/GlassCard';
 import GlassCard from '../components/GlassCard';
 import Button from '../components/Button';
+import ArchetypeIcon from '../components/ArchetypeIcon';
 import { useAppStore } from '../store/useAppStore';
 import { getArchetype, getArchetypeColor } from '../data/archetypes';
 
