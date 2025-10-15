@@ -75,36 +75,48 @@ export default function AdminPanel() {
 
           {/* User Status */}
           <GlassCard className="mb-l">
-            <Text className="text-white text-h4 mb-m">Current Status</Text>
+            <Text className="text-white text-h4 mb-m font-serif">Current Status</Text>
             <View className="gap-s">
               <View className="flex-row justify-between">
-                <Text className="text-white/70 text-body-small">User Onboarded:</Text>
-                <Text className={`text-body-small font-semibold ${user?.isOnboarded ? 'text-success' : 'text-error'}`}>
+                <Text className="text-white/70 text-body-small font-mono">User Onboarded:</Text>
+                <Text className={`text-body-small font-semibold font-mono ${user?.isOnboarded ? 'text-success' : 'text-error'}`}>
                   {user?.isOnboarded ? 'Yes' : 'No'}
                 </Text>
               </View>
               <View className="flex-row justify-between">
-                <Text className="text-white/70 text-body-small">Assessment Complete:</Text>
-                <Text className={`text-body-small font-semibold ${assessmentResult ? 'text-success' : 'text-error'}`}>
+                <Text className="text-white/70 text-body-small font-mono">Assessment Complete:</Text>
+                <Text className={`text-body-small font-semibold font-mono ${assessmentResult ? 'text-success' : 'text-error'}`}>
                   {assessmentResult ? 'Yes' : 'No'}
                 </Text>
               </View>
               {assessmentResult && (
                 <View className="flex-row justify-between">
-                  <Text className="text-white/70 text-body-small">Primary Archetype:</Text>
-                  <Text className="text-white text-body-small font-semibold capitalize">
-                    {assessmentResult.primaryArchetype}
+                  <Text className="text-white/70 text-body-small font-mono">Primary Archetype:</Text>
+                  <Text className="text-white text-body-small font-semibold capitalize font-serif">
+                    {assessmentResult.primary?.archetype || 'N/A'}
                   </Text>
                 </View>
               )}
             </View>
             
+            {/* Load Mock Data Button */}
+            <TouchableOpacity
+              onPress={handleLoadMockData}
+              className="mt-m py-s px-m rounded-medium"
+              style={{ backgroundColor: 'rgba(139, 92, 246, 0.2)', borderWidth: 1, borderColor: 'rgba(139, 92, 246, 0.3)' }}
+            >
+              <Text className="text-primary text-body-small text-center font-semibold font-mono">
+                🎨 Load Mock Data (Test UI)
+              </Text>
+            </TouchableOpacity>
+            
+            {/* Reset Button */}
             <TouchableOpacity
               onPress={handleResetAll}
-              className="mt-m py-s px-m rounded-medium"
+              className="mt-s py-s px-m rounded-medium"
               style={{ backgroundColor: 'rgba(239, 68, 68, 0.2)', borderWidth: 1, borderColor: 'rgba(239, 68, 68, 0.3)' }}
             >
-              <Text className="text-error text-body-small text-center font-semibold">
+              <Text className="text-error text-body-small text-center font-semibold font-mono">
                 Reset All Data
               </Text>
             </TouchableOpacity>
