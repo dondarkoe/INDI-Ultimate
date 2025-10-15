@@ -343,8 +343,8 @@ gunicorn server:app -w 4 -k uvicorn.workers.UvicornWorker
 
 ### Environment URLs
 - **Development**: http://localhost:3000
-- **Staging**: https://indi-archetype-staging.preview.emergentagent.com
-- **Production**: https://indi-archetype.preview.emergentagent.com
+- **Staging**: https://glassmorph-indi.preview.emergentagent.com
+- **Production**: https://glassmorph-indi.preview.emergentagent.com
 
 ## Testing Strategy
 

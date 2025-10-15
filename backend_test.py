@@ -10,7 +10,7 @@ import sys
 from typing import Dict, Any, List
 
 # Backend URL from frontend environment
-BACKEND_URL = "https://indi-archetype.preview.emergentagent.com/api"
+BACKEND_URL = "https://glassmorph-indi.preview.emergentagent.com/api"
 
 def test_health_check():
     """Test GET /api/ health check endpoint"""

@@ -311,7 +311,7 @@ EXPO_PACKAGER_HOSTNAME=<auto>
 EXPO_PACKAGER_PROXY_URL=<auto>
 
 # Backend URL (auto-configured)
-EXPO_PUBLIC_BACKEND_URL=https://indi-archetype.preview.emergentagent.com
+EXPO_PUBLIC_BACKEND_URL=https://glassmorph-indi.preview.emergentagent.com
 ```
 
 ## Code Style

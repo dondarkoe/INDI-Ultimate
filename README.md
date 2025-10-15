@@ -129,7 +129,7 @@ npx expo start --clear
 
 ### Access Points
 
-- **Web**: https://indi-archetype.preview.emergentagent.com
+- **Web**: https://glassmorph-indi.preview.emergentagent.com
 - **Mobile**: Scan QR code in Expo Go app
 - **Admin Panel**: Tap floating purple button (bottom-right)
 - **Backend API**: http://localhost:8001/api/
@@ -358,7 +358,7 @@ EMERGENT_LLM_KEY="sk-emergent-..."
 ### Frontend (.env)
 ```
 EXPO_TUNNEL_SUBDOMAIN=indi-archetype
-EXPO_PUBLIC_BACKEND_URL=https://indi-archetype.preview.emergentagent.com
+EXPO_PUBLIC_BACKEND_URL=https://glassmorph-indi.preview.emergentagent.com
 ```
 
 ## 🧪 Testing
