@@ -6,27 +6,33 @@ import GlassmorphismBackground from '../components/GlassmorphismBackground';
 import GlassCard from '../components/GlassCard';
 import Button from '../components/Button';
 import { useAppStore } from '../store/useAppStore';
-import { LIKERT_QUESTIONS, LIKERT_SCALE } from '../data/questions';
+import { LIKERT_QUESTIONS } from '../data/questions';
+
+const QUESTIONS_PER_PAGE = 4;
 
 export default function AssessmentScreen() {
   const router = useRouter();
   const { assessmentProgress, setAssessmentProgress } = useAppStore();
   
-  const [currentIndex, setCurrentIndex] = useState(assessmentProgress?.currentQuestion || 0);
-  const [answers, setAnswers] = useState<Record<string, number>>(assessmentProgress?.answers || {});
-  const [currentAnswer, setCurrentAnswer] = useState<number | null>(
-    assessmentProgress?.answers[LIKERT_QUESTIONS[currentIndex].id] || null
+  // Track current page (group of 4 questions)
+  const [currentPage, setCurrentPage] = useState(
+    Math.floor((assessmentProgress?.currentQuestion || 0) / QUESTIONS_PER_PAGE)
   );
+  const [answers, setAnswers] = useState<Record<string, number>>(assessmentProgress?.answers || {});
 
-  const currentQuestion = LIKERT_QUESTIONS[currentIndex];
-  const progress = ((currentIndex + 1) / LIKERT_QUESTIONS.length) * 100;
+  // Calculate which questions to show
+  const startIndex = currentPage * QUESTIONS_PER_PAGE;
+  const endIndex = Math.min(startIndex + QUESTIONS_PER_PAGE, LIKERT_QUESTIONS.length);
+  const currentQuestions = LIKERT_QUESTIONS.slice(startIndex, endIndex);
+  const totalPages = Math.ceil(LIKERT_QUESTIONS.length / QUESTIONS_PER_PAGE);
+  const progress = (endIndex / LIKERT_QUESTIONS.length) * 100;
 
   // Auto-save progress
   useEffect(() => {
     const timer = setTimeout(() => {
       if (Object.keys(answers).length > 0) {
         setAssessmentProgress({
-          currentQuestion: currentIndex,
+          currentQuestion: startIndex,
           answers,
           startedAt: assessmentProgress?.startedAt || new Date()
         });
@@ -34,26 +40,28 @@ export default function AssessmentScreen() {
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [answers, currentIndex]);
+  }, [answers, currentPage]);
 
-  const handleSelectAnswer = (value: number) => {
-    setCurrentAnswer(value);
+  const handleSelectAnswer = (questionId: string, value: number) => {
+    setAnswers(prev => ({
+      ...prev,
+      [questionId]: value
+    }));
   };
 
-  const handleNext = () => {
-    if (currentAnswer !== null) {
-      const newAnswers = { ...answers, [currentQuestion.id]: currentAnswer };
-      setAnswers(newAnswers);
+  // Check if all questions on current page are answered
+  const allCurrentQuestionsAnswered = currentQuestions.every(q => answers[q.id] !== undefined);
 
-      if (currentIndex < LIKERT_QUESTIONS.length - 1) {
-        const nextIndex = currentIndex + 1;
-        setCurrentIndex(nextIndex);
-        setCurrentAnswer(newAnswers[LIKERT_QUESTIONS[nextIndex].id] || null);
+  const handleNext = () => {
+    if (allCurrentQuestionsAnswered) {
+      if (currentPage < totalPages - 1) {
+        // Move to next page
+        setCurrentPage(prev => prev + 1);
       } else {
         // Assessment complete
         setAssessmentProgress({
-          currentQuestion: currentIndex,
-          answers: newAnswers,
+          currentQuestion: LIKERT_QUESTIONS.length - 1,
+          answers,
           startedAt: assessmentProgress?.startedAt || new Date()
         });
         router.push('/processing');
@@ -62,10 +70,8 @@ export default function AssessmentScreen() {
   };
 
   const handleBack = () => {
-    if (currentIndex > 0) {
-      const prevIndex = currentIndex - 1;
-      setCurrentIndex(prevIndex);
-      setCurrentAnswer(answers[LIKERT_QUESTIONS[prevIndex].id] || null);
+    if (currentPage > 0) {
+      setCurrentPage(prev => prev - 1);
     } else {
       router.back();
     }
@@ -78,7 +84,7 @@ export default function AssessmentScreen() {
         <View className="px-m pt-s pb-m">
           <View className="flex-row justify-between items-center mb-s">
             <Text className="text-white/70 text-body-small">
-              Question {currentIndex + 1} of {LIKERT_QUESTIONS.length}
+              Questions {startIndex + 1}-{endIndex} of {LIKERT_QUESTIONS.length}
             </Text>
             <Text className="text-primary text-body-small font-semibold">
               {Math.round(progress)}%
@@ -91,84 +97,88 @@ export default function AssessmentScreen() {
             />
           </View>
           <Text className="text-white/50 text-caption mt-s">
-            {currentQuestion.section}
+            {currentQuestions[0]?.section}
           </Text>
         </View>
 
         <ScrollView className="flex-1 px-m" showsVerticalScrollIndicator={false}>
-          {/* Question */}
-          <GlassCard className="mb-xl">
-            <Text className="text-white text-body-large leading-relaxed">
-              {currentQuestion.text}
-            </Text>
+          {/* Scale Legend - Fixed at top */}
+          <GlassCard className="mb-m">
+            <View className="flex-row justify-between items-center px-xs">
+              <Text className="text-error text-caption flex-1 text-center">Strongly{'\n'}Disagree</Text>
+              <Text className="text-white/50 text-caption flex-1 text-center">Disagree</Text>
+              <Text className="text-white/50 text-caption flex-1 text-center">Slightly{'\n'}Disagree</Text>
+              <Text className="text-white/50 text-caption flex-1 text-center">Neutral</Text>
+              <Text className="text-white/50 text-caption flex-1 text-center">Slightly{'\n'}Agree</Text>
+              <Text className="text-white/50 text-caption flex-1 text-center">Agree</Text>
+              <Text className="text-success text-caption flex-1 text-center">Strongly{'\n'}Agree</Text>
+            </View>
+            <View className="flex-row justify-between items-center mt-s px-xs">
+              {[1, 2, 3, 4, 5, 6, 7].map((num) => (
+                <View key={num} className="flex-1 items-center">
+                  <View
+                    className="w-6 h-6 rounded-full items-center justify-center"
+                    style={{
+                      backgroundColor: 'rgba(255,255,255,0.1)',
+                      borderWidth: 1,
+                      borderColor: 'rgba(255,255,255,0.3)'
+                    }}
+                  >
+                    <Text className="text-white/70 text-caption font-semibold">{num}</Text>
+                  </View>
+                </View>
+              ))}
+            </View>
           </GlassCard>
 
-          {/* Likert Scale Options */}
-          <View className="gap-s mb-l">
-            {LIKERT_SCALE.map((option) => (
-              <TouchableOpacity
-                key={option.value}
-                onPress={() => handleSelectAnswer(option.value)}
-              >
-                <GlassCard
-                  intensity={currentAnswer === option.value ? 'heavy' : 'medium'}
-                  style={{
-                    borderWidth: 2,
-                    borderColor: currentAnswer === option.value ? '#8B5CF6' : 'transparent'
-                  }}
-                >
-                  <View className="flex-row items-center justify-between">
-                    <View className="flex-1">
-                      <Text className="text-white text-body">
-                        {option.label}
-                      </Text>
-                    </View>
-                    <View
-                      className="w-6 h-6 rounded-full border-2 items-center justify-center"
-                      style={{
-                        borderColor: currentAnswer === option.value ? '#8B5CF6' : 'rgba(255,255,255,0.3)'
-                      }}
+          {/* Questions with Radio Buttons */}
+          <View className="gap-l mb-l">
+            {currentQuestions.map((question, index) => (
+              <GlassCard key={question.id} intensity="medium">
+                <Text className="text-white text-body leading-relaxed mb-m">
+                  {startIndex + index + 1}. {question.text}
+                </Text>
+                
+                {/* Radio buttons row */}
+                <View className="flex-row justify-between items-center">
+                  {[1, 2, 3, 4, 5, 6, 7].map((value) => (
+                    <TouchableOpacity
+                      key={value}
+                      onPress={() => handleSelectAnswer(question.id, value)}
+                      className="flex-1 items-center py-xs"
+                      style={{ minWidth: 36 }}
                     >
-                      {currentAnswer === option.value && (
-                        <View className="w-3 h-3 rounded-full bg-primary" />
-                      )}
-                    </View>
-                  </View>
-                </GlassCard>
-              </TouchableOpacity>
+                      <View
+                        className="w-7 h-7 rounded-full items-center justify-center"
+                        style={{
+                          backgroundColor: answers[question.id] === value 
+                            ? '#8B5CF6' 
+                            : 'rgba(255,255,255,0.05)',
+                          borderWidth: 2,
+                          borderColor: answers[question.id] === value 
+                            ? '#8B5CF6' 
+                            : 'rgba(255,255,255,0.2)'
+                        }}
+                      >
+                        {answers[question.id] === value && (
+                          <View className="w-3 h-3 rounded-full bg-white" />
+                        )}
+                      </View>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </GlassCard>
             ))}
           </View>
 
-          {/* Visual Scale */}
-          <View className="mb-xl">
-            <View className="flex-row justify-between px-s mb-xs">
-              {[1, 2, 3, 4, 5, 6, 7].map((num) => (
-                <TouchableOpacity
-                  key={num}
-                  onPress={() => handleSelectAnswer(num)}
-                  className="items-center"
-                >
-                  <View
-                    className="w-8 h-8 rounded-full items-center justify-center"
-                    style={{
-                      backgroundColor: currentAnswer === num ? '#8B5CF6' : 'rgba(255,255,255,0.1)',
-                      borderWidth: 2,
-                      borderColor: currentAnswer === num ? '#8B5CF6' : 'rgba(255,255,255,0.2)'
-                    }}
-                  >
-                    <Text className={`text-body-small font-semibold ${currentAnswer === num ? 'text-white' : 'text-white/50'}`}>
-                      {num}
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              ))}
-            </View>
-            <View className="flex-row justify-between px-s">
-              <Text className="text-error text-caption">Disagree</Text>
-              <Text className="text-white/50 text-caption">Neutral</Text>
-              <Text className="text-success text-caption">Agree</Text>
-            </View>
-          </View>
+          {/* Warning if not all answered */}
+          {!allCurrentQuestionsAnswered && (
+            <GlassCard intensity="medium" className="mb-l" style={{ borderColor: '#F59E0B', borderWidth: 1 }}>
+              <Text className="text-warning text-body-small text-center">
+                Please answer all {QUESTIONS_PER_PAGE} questions before continuing
+              </Text>
+            </GlassCard>
+          )}
 
           <View className="h-32" />
         </ScrollView>
@@ -177,15 +187,15 @@ export default function AssessmentScreen() {
         <View className="px-m pb-l gap-s">
           <Button
             onPress={handleNext}
-            disabled={currentAnswer === null}
+            disabled={!allCurrentQuestionsAnswered}
           >
-            {currentIndex === LIKERT_QUESTIONS.length - 1 ? 'Complete Assessment' : 'Next Question'}
+            {currentPage === totalPages - 1 ? 'Complete Assessment' : `Next (${currentPage + 2}/${totalPages})`}
           </Button>
           <Button
             variant="ghost"
             onPress={handleBack}
           >
-            {currentIndex === 0 ? 'Cancel' : 'Previous Question'}
+            {currentPage === 0 ? 'Cancel' : `Previous (${currentPage}/${totalPages})`}
           </Button>
         </View>
       </SafeAreaView>
