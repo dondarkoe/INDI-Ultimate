@@ -116,11 +116,7 @@ export default function ResultsScreen() {
             <Text className="text-white text-h2 mt-xl mb-m">Your Secondary Influence</Text>
             <GlassCard>
               <View className="flex-row items-center gap-m">
-                <Image
-                  source={require(`../assets/images/${secondaryArchetype.symbol}`)}
-                  style={{ width: 50, height: 50 }}
-                  resizeMode="contain"
-                />
+                <ArchetypeIcon archetype={assessmentResult.secondaryArchetype} size={50} />
                 <View className="flex-1">
                   <Text className="text-white text-h4">{secondaryArchetype.name}</Text>
                   <Text className="text-white/80 text-body-small">{assessmentResult.secondaryScore}% strength</Text>
