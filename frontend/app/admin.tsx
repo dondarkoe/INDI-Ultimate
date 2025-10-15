@@ -36,7 +36,7 @@ const ROUTES: RouteItem[] = [
 
 export default function AdminPanel() {
   const router = useRouter();
-  const { user, assessmentResult, clearUser, clearAssessmentProgress, setAssessmentResult } = useAppStore();
+  const { user, assessmentResult, loadMockData, clearAll } = useAppStore();
 
   const groupedRoutes = ROUTES.reduce((acc, route) => {
     if (!acc[route.category]) {
@@ -50,10 +50,14 @@ export default function AdminPanel() {
     router.push(path as any);
   };
 
+  const handleLoadMockData = () => {
+    loadMockData();
+    // Navigate to dashboard to see the data
+    router.push('/(tabs)');
+  };
+
   const handleResetAll = () => {
-    clearUser();
-    clearAssessmentProgress();
-    setAssessmentResult(null);
+    clearAll();
     router.replace('/');
   };
 
