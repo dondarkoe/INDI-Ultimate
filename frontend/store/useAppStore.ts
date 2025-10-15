@@ -21,6 +21,10 @@ interface AppState {
   // UI
   hasSeenHero: boolean;
   setHasSeenHero: (seen: boolean) => void;
+  
+  // Testing
+  loadMockData: () => void;
+  clearAll: () => void;
 }
 
 export const useAppStore = create<AppState>()(  persist(
