@@ -1,5 +1,6 @@
 // metro.config.js
 const { getDefaultConfig } = require("expo/metro-config");
+const { withNativewind } = require('nativewind/metro-config');
 const path = require('path');
 const { FileStore } = require('metro-cache');
 
