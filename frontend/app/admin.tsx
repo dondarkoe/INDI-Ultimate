@@ -67,11 +67,29 @@ export default function AdminPanel() {
         <ScrollView className="flex-1 px-m" showsVerticalScrollIndicator={false}>
           {/* Header */}
           <View className="py-l">
-            <Text className="text-white text-h1 mb-s">🔧 Admin Panel</Text>
-            <Text className="text-white/80 text-body-small">
+            <Text className="text-white text-h1 mb-s font-serif">🔧 Admin Panel</Text>
+            <Text className="text-white/80 text-body-small font-mono">
               Navigate to any screen in the app
             </Text>
           </View>
+
+          {/* PROMINENT MOCK DATA BUTTON - AT THE TOP */}
+          <TouchableOpacity
+            onPress={handleLoadMockData}
+            className="mb-l py-l px-m rounded-large"
+            style={{ 
+              backgroundColor: 'rgba(139, 92, 246, 0.3)', 
+              borderWidth: 2, 
+              borderColor: '#8B5CF6'
+            }}
+          >
+            <Text className="text-white text-h3 text-center font-bold mb-xs font-serif">
+              🎨 Load Mock Data
+            </Text>
+            <Text className="text-white/80 text-body-small text-center font-mono">
+              Tap here to populate app with test data
+            </Text>
+          </TouchableOpacity>
 
           {/* User Status */}
           <GlassCard className="mb-l">
