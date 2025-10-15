@@ -29,10 +29,10 @@ export default function HeroScreen() {
           style={{ width: 120, height: 120 }}
           resizeMode="contain"
         />
-        <Text className="text-h1 text-black text-center mt-l" style={{ fontFamily: 'System', fontWeight: '300', letterSpacing: 8 }}>
+        <Text className="text-h1 text-black text-center mt-l font-serif" style={{ fontWeight: '300', letterSpacing: 8 }}>
           INDI
         </Text>
-        <Text className="text-body-small text-gray-600 text-center mt-xs" style={{ fontFamily: 'Courier', letterSpacing: 2 }}>
+        <Text className="text-body-small text-gray-600 text-center mt-xs font-mono" style={{ letterSpacing: 2 }}>
           Discover Your Brand Archetype
         </Text>
         
@@ -42,7 +42,7 @@ export default function HeroScreen() {
           </Button>
         </View>
 
-        <Text className="text-caption text-gray-400 text-center mt-xl">
+        <Text className="text-caption text-gray-400 text-center mt-xl font-mono">
           A premium assessment experience
         </Text>
       </SafeAreaView>
