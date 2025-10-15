@@ -83,10 +83,10 @@ export default function AssessmentScreen() {
         {/* Progress Bar */}
         <View className="px-m pt-s pb-m">
           <View className="flex-row justify-between items-center mb-s">
-            <Text className="text-white/70 text-body-small">
+            <Text className="text-white/70 text-body-small font-mono">
               Questions {startIndex + 1}-{endIndex} of {LIKERT_QUESTIONS.length}
             </Text>
-            <Text className="text-primary text-body-small font-semibold">
+            <Text className="text-primary text-body-small font-semibold font-mono">
               {Math.round(progress)}%
             </Text>
           </View>
@@ -96,7 +96,7 @@ export default function AssessmentScreen() {
               style={{ width: `${progress}%` }}
             />
           </View>
-          <Text className="text-white/50 text-caption mt-s">
+          <Text className="text-white/50 text-caption mt-s font-mono">
             {currentQuestions[0]?.section}
           </Text>
         </View>
