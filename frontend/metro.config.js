@@ -23,4 +23,4 @@ config.cacheStores = [
 // Reduce the number of workers to decrease resource usage
 config.maxWorkers = 2;
 
-module.exports = withNativewind(config);
+module.exports = withNativeWind(config, { input: './global.css' });
