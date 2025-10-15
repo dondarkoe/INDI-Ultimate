@@ -37,6 +37,16 @@ module.exports = {
         everyman: '#8AC926',
         ruler: '#4361EE',
       },
+      fontFamily: {
+        // Primary: Serif fonts (elegant, readable)
+        'serif': ['Georgia', 'Palatino', 'Times New Roman', 'serif'],
+        
+        // Secondary: Monospace fonts (technical, modern)
+        'mono': ['Courier New', 'Courier', 'Monaco', 'monospace'],
+        
+        // Default sans (fallback)
+        'sans': ['System', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+      },
       spacing: {
         'xxs': '4px', 'xs': '8px', 's': '12px', 'm': '16px',
         'l': '24px', 'xl': '32px', 'xxl': '48px',
