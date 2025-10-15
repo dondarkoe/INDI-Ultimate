@@ -109,48 +109,40 @@ INDI is a mobile-first brand archetype assessment app inspired by Co-Star's aest
 └── README.md                  # This file
 ```
 
+## 📚 Documentation
+
+| Document | Purpose | Audience |
+|----------|---------|----------|
+| **[QUICKSTART.md](./QUICKSTART.md)** | Get running in 5 minutes | New developers |
+| **[AI_ASSISTANT_GUIDE.md](./AI_ASSISTANT_GUIDE.md)** | Deep technical context & patterns | AI assistants, CLI tools |
+| **[SITEMAP.md](./SITEMAP.md)** | Visual architecture & data flow | All developers |
+| **[ARCHITECTURE.md](./ARCHITECTURE.md)** | Design decisions & rationale | Technical leads |
+| **README.md** (this file) | Complete feature documentation | Everyone |
+
+---
+
 ## 🚀 Quick Start
 
-### Prerequisites
-- Node.js 18+
-- Yarn
-- Python 3.9+
-- MongoDB (running locally)
-- Expo Go app (for mobile testing)
+**→ [See QUICKSTART.md for full setup guide](./QUICKSTART.md)**
 
-### Installation
+### TL;DR
 
 ```bash
-# Install frontend dependencies
-cd frontend
-yarn install
+# 1. Install
+cd frontend && yarn install
+cd ../backend && pip install -r requirements.txt
 
-# Install backend dependencies
-cd ../backend
-pip install -r requirements.txt
-```
+# 2. Configure .env files (see QUICKSTART.md)
 
-### Running the App
-
-```bash
-# Start backend (Terminal 1)
-cd backend
+# 3. Start services
 sudo supervisorctl start backend
-
-# Start frontend (Terminal 2)
-cd frontend
 sudo supervisorctl start expo
 
-# Or manually:
-npx expo start --clear
+# 4. Access
+# Web: https://your-domain.preview.emergentagent.com
+# Mobile: Scan QR code in Expo Go app
+# Admin: Tap purple floating button (bottom-right)
 ```
-
-### Access Points
-
-- **Web**: https://glassmorph-indi.preview.emergentagent.com
-- **Mobile**: Scan QR code in Expo Go app
-- **Admin Panel**: Tap floating purple button (bottom-right)
-- **Backend API**: http://localhost:8001/api/
 
 ## 🎨 Design System
 
